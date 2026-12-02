@@ -48,7 +48,7 @@ export default function AboutHeroSection() {
           <div className="about-image-orbit" aria-hidden="true" />
 
           <img
-           src="/public/assets/about-studio-3.png"
+           src="/assets/about-studio-3.png"
            alt="Creative studio workspace"
            className="about-hero-image"
           />
