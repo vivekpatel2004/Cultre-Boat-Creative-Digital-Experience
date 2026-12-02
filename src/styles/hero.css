@@ -1,0 +1,224 @@
+/* hero slider */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+  background: #0b0906;
+  color: #f6edd9;
+}
+
+.sl {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.3s;
+}
+
+.sl.on {
+  opacity: 1;
+}
+
+/* Hero image zoom animation */
+.bgi {
+  position: absolute;
+  inset: -5%;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.05);
+  will-change: transform;
+}
+
+/* Start zoom whenever a slide becomes active */
+.sl.on .bgi {
+  animation: heroZoom 10s linear forwards;
+}
+
+@keyframes heroZoom {
+  from {
+    transform: scale(1.05);
+  }
+
+  to {
+    transform: scale(1.18) translate(-1.5%, -1%);
+  }
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 9, 6, 0.6),
+    transparent 32%,
+    rgba(11, 9, 6, 0.88)
+  );
+}
+
+.hc {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: clamp(120px, 19vh, 190px);
+  display: grid;
+}
+
+.st {
+  grid-area: 1/1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.st.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.st > * {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.9s,
+    transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.st.on > * {
+  opacity: 1;
+  transform: none;
+}
+
+.st.on > :nth-child(1) {
+  transition-delay: 0.5s;
+}
+
+.st.on > :nth-child(2) {
+  transition-delay: 0.65s;
+}
+
+.st.on > :nth-child(3) {
+  transition-delay: 0.85s;
+}
+
+.kk {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.st h1 {
+  font-size: clamp(48px, 9vw, 148px);
+  max-width: 11ch;
+}
+
+.st p {
+  max-width: 40ch;
+  margin-top: 22px;
+  color: #d8ceb8;
+  font-size: clamp(16px, 1.4vw, 19px);
+}
+
+.hb {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  bottom: clamp(28px, 5vh, 52px);
+}
+
+.hb .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.bt {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ctl {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.cnt {
+  font: 500 20px var(--serif);
+  letter-spacing: 0.1em;
+}
+
+.cnt b {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.ths {
+  display: flex;
+  gap: 8px;
+}
+
+.th {
+  width: 54px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.25);
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+}
+
+.th i {
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* Progress bar: 10 seconds */
+.th.on i {
+  animation: fill 10s linear forwards;
+}
+
+/* Pause both animations when hero is paused */
+.hero.pz .th.on i {
+  animation-play-state: paused;
+}
+
+.hero.pz .sl.on .bgi {
+  animation-play-state: paused;
+}
+
+@keyframes fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.ar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: none;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 18px;
+}
+
+.ar:hover {
+  background: var(--gold);
+  color: #1a1409;
+  border-color: var(--gold);
+}

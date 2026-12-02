@@ -1,0 +1,195 @@
+/* panels */
+      .sh {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 30px;
+        flex-wrap: wrap;
+      }
+      .pn {
+        display: flex;
+        gap: 12px;
+        height: min(660px, 80vh);
+        margin-top: 52px;
+      }
+      .p {
+        position: relative;
+        flex: 1;
+        border-radius: 28px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: flex 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+        border: 1px solid var(--ln);
+        background-size: cover;
+        background-position: center;
+        color: #f6edd9;
+        text-align: left;
+        padding: 0;
+        isolation: isolate;
+      }
+      .p.on {
+        flex: 4.2;
+      }
+      .p::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(transparent 30%, rgba(11, 9, 6, 0.85));
+        z-index: -1;
+      }
+      .p .n {
+        position: absolute;
+        top: 22px;
+        left: 24px;
+        font: italic 500 24px var(--serif);
+        color: var(--gold);
+      }
+      .p .v {
+        position: absolute;
+        bottom: 26px;
+        left: 50%;
+        writing-mode: vertical-rl;
+        rotate: 180deg;
+        translate: 50% 0;
+        font: 500 34px var(--serif);
+        transition: opacity 0.4s;
+      }
+      .p.on .v {
+        opacity: 0;
+      }
+      .p .d {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: clamp(22px, 3vw, 44px);
+        opacity: 0;
+        transform: translateY(24px);
+        transition: 0.6s;
+      }
+      .p.on .d {
+        opacity: 1;
+        transform: none;
+        transition-delay: 0.35s;
+      }
+      .p .d h3 {
+        font-size: clamp(42px, 5.4vw, 84px);
+      }
+      .p .d p {
+        max-width: 34ch;
+        margin: 14px 0 22px;
+        color: #d8ceb8;
+      }
+      
+
+/* Responsive service panels: show complete imagery and readable content. */
+@media (max-width: 900px) {
+  #services .pn {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    gap: 14px;
+    margin-top: 36px;
+  }
+
+  #services .p,
+  #services .p.on {
+    position: relative;
+    display: block;
+    flex: none;
+    width: 100%;
+    height: 250px;
+    min-height: 250px;
+    border-radius: 20px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: var(--bg2);
+    transition: height 0.45s ease;
+  }
+
+  #services .p.on {
+    height: 330px;
+    min-height: 330px;
+  }
+
+  #services .p .v {
+    writing-mode: horizontal-tb;
+    rotate: none;
+    translate: none;
+    left: 20px;
+    top: 18px;
+    bottom: auto;
+    font-size: clamp(25px, 5vw, 34px);
+    opacity: 1;
+  }
+
+  #services .p.on .v {
+    opacity: 0;
+  }
+
+  #services .p .n {
+    top: 18px;
+    right: 20px;
+    left: auto;
+    font-size: 20px;
+  }
+
+  #services .p .d {
+    padding: 22px;
+  }
+
+  #services .p .d h3 {
+    font-size: clamp(34px, 7vw, 52px);
+  }
+
+  #services .p .d p {
+    max-width: 32ch;
+    font-size: 15px;
+    margin: 10px 0 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  #services .sh {
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  #services .sh .lead {
+    width: 100%;
+    margin-top: 0;
+  }
+
+  #services .pn {
+    margin-top: 26px;
+    gap: 12px;
+  }
+
+  #services .p,
+  #services .p.on {
+    height: 220px;
+    min-height: 220px;
+    border-radius: 16px;
+    background-size: contain;
+  }
+
+  #services .p.on {
+    height: 290px;
+    min-height: 290px;
+  }
+
+  #services .p .d {
+    padding: 16px;
+  }
+
+  #services .p .d p {
+    font-size: 14px;
+    margin: 8px 0 12px;
+  }
+
+  #services .p .d .btn {
+    padding: 10px 16px;
+    font-size: 12px;
+  }
+}

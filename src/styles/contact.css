@@ -1,0 +1,134 @@
+/* cta + contact */
+      .cta {
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        padding: clamp(100px, 14vw, 200px) 0;
+      }
+      .cta h2 {
+        font-size: clamp(52px, 11vw, 190px);
+        margin-bottom: 36px;
+      }
+      .cta .o {
+        margin-left: 10px;
+      }
+      .cta::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: min(80vw, 900px);
+        aspect-ratio: 1;
+        translate: -50% -50%;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(217, 180, 95, 0.2),
+          transparent 65%
+        );
+        animation: br 6s ease-in-out infinite;
+      }
+      @keyframes br {
+        50% {
+          scale: 1.2;
+          opacity: 0.6;
+        }
+      }
+      .cta > * {
+        position: relative;
+      }
+      .cg {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(30px, 7vw, 110px);
+        align-items: start;
+      }
+      .cl {
+        list-style: none;
+        padding: 0;
+        margin-top: 28px;
+        display: grid;
+        gap: 10px;
+      }
+      .cl a {
+        color: var(--gold);
+        border-bottom: 1px solid var(--ln);
+      }
+      .f {
+        position: relative;
+        margin-bottom: 16px;
+      }
+      .f input,
+      .f textarea {
+        width: 100%;
+        background: var(--gl);
+        border: 1px solid var(--ln);
+        border-radius: 16px;
+        padding: 27px 18px 10px;
+        color: var(--ink);
+        font: inherit;
+        outline: none;
+        transition: 0.3s;
+        resize: vertical;
+      }
+      .f input:focus,
+      .f textarea:focus {
+        border-color: var(--gold);
+        box-shadow: 0 0 0 4px rgba(217, 180, 95, 0.15);
+      }
+      .f label {
+        position: absolute;
+        left: 18px;
+        top: 17px;
+        color: var(--mut);
+        transition: 0.25s;
+        pointer-events: none;
+      }
+      .f input:focus + label,
+      .f input:not(:placeholder-shown) + label,
+      .f textarea:focus + label,
+      .f textarea:not(:placeholder-shown) + label {
+        top: 7px;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      .er {
+        display: none;
+        color: #e0664a;
+        font-size: 13px;
+        margin: 6px 6px 0;
+      }
+      .f.bad .er {
+        display: block;
+      }
+      .f.bad input,
+      .f.bad textarea {
+        border-color: #e0664a;
+      }
+      .ints {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 4px 0 20px;
+      }
+      .thx {
+        display: none;
+        text-align: center;
+        padding: 56px 22px;
+        border: 1px solid var(--ln);
+        border-radius: 28px;
+        background: var(--gl);
+      }
+      .thx h3 {
+        font-size: clamp(38px, 5vw, 64px);
+        margin-bottom: 12px;
+      }
+      #cf.sent .fm {
+        display: none;
+      }
+      #cf.sent .thx {
+        display: block;
+      }
+      

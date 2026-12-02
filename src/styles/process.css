@@ -1,0 +1,73 @@
+/* process */
+      .pr {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: clamp(30px, 7vw, 120px);
+        background: var(--bg2);
+      }
+      .pr {
+        padding-left: clamp(18px, 4vw, 56px);
+        padding-right: clamp(18px, 4vw, 56px);
+      }
+      .pr .lt {
+        position: sticky;
+        top: 120px;
+        align-self: start;
+      }
+      .stp {
+        position: relative;
+        padding-left: 60px;
+      }
+      .stp .ln,
+      .stp .fl {
+        position: absolute;
+        left: 11px;
+        top: 8px;
+        width: 1px;
+      }
+      .stp .ln {
+        bottom: 8px;
+        background: var(--ln);
+      }
+      .stp .fl {
+        height: 0;
+        background: var(--gold);
+      }
+      .s {
+        position: relative;
+        padding-bottom: clamp(50px, 8vw, 100px);
+        opacity: 0.3;
+        transition: opacity 0.6s;
+      }
+      .s.on {
+        opacity: 1;
+      }
+      .s::before {
+        content: "";
+        position: absolute;
+        left: -55px;
+        top: 12px;
+        width: 11px;
+        height: 11px;
+        border: 1px solid var(--gold);
+        background: var(--bg2);
+        transform: rotate(45deg);
+        transition: 0.5s;
+      }
+      .s.on::before {
+        background: var(--gold);
+        box-shadow: 0 0 18px var(--gold);
+      }
+      .s small {
+        font: italic 500 24px var(--serif);
+        color: var(--gold);
+      }
+      .s h3 {
+        font-size: clamp(38px, 5vw, 72px);
+        margin: 4px 0 12px;
+      }
+      .s p {
+        color: var(--mut);
+        max-width: 40ch;
+      }
+      
