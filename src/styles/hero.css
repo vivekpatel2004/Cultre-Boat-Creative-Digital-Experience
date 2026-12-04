@@ -222,3 +222,223 @@
   color: #1a1409;
   border-color: var(--gold);
 }
+
+/* =====================================
+   HERO RESPONSIVE — TABLET
+===================================== */
+
+@media (max-width: 900px) {
+  .hero {
+    height: 100svh;
+    min-height: 600px;
+  }
+
+  .bgi {
+    inset: -2%;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .sl.on .bgi {
+    animation: heroZoomTablet 10s linear forwards;
+  }
+
+  @keyframes heroZoomTablet {
+    from {
+      transform: scale(1.03);
+    }
+    to {
+      transform: scale(1.10);
+    }
+  }
+
+  .hc {
+    bottom: 155px;
+  }
+
+  .st h1 {
+    font-size: clamp(54px, 9vw, 90px);
+    max-width: 12ch;
+  }
+
+  .st p {
+    font-size: 17px;
+    max-width: 36ch;
+  }
+
+  .hb {
+    bottom: 24px;
+  }
+
+  .hb .wrap {
+    gap: 16px;
+  }
+}
+
+/* =====================================
+   HERO RESPONSIVE — MOBILE
+===================================== */
+
+@media (max-width: 520px) {
+  .hero {
+    height: 100svh;
+    min-height: 620px;
+    max-height: 950px;
+  }
+
+  .bgi {
+    inset: 0;
+    background-size: cover;
+    background-position: center center;
+    transform: scale(1.02);
+  }
+
+  .sl.on .bgi {
+    animation: heroZoomMobile 10s linear forwards;
+  }
+
+  @keyframes heroZoomMobile {
+    from {
+      transform: scale(1.02);
+    }
+    to {
+      transform: scale(1.08);
+    }
+  }
+
+  .hero::after {
+    background: linear-gradient(
+      180deg,
+      rgba(11, 9, 6, 0.45) 0%,
+      transparent 35%,
+      rgba(11, 9, 6, 0.35) 55%,
+      rgba(11, 9, 6, 0.92) 100%
+    );
+  }
+
+  .hc {
+    bottom: 155px;
+  }
+
+  .st h1 {
+    font-size: clamp(43px, 11vw, 58px);
+    line-height: 0.98;
+    max-width: 10ch;
+  }
+
+  .kk {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    margin-bottom: 14px;
+  }
+
+  .st p {
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 32ch;
+    margin-top: 15px;
+  }
+
+  .hb {
+    bottom: 20px;
+  }
+
+  .hb .wrap {
+    align-items: flex-end;
+    gap: 16px;
+  }
+
+  .bt {
+    gap: 9px;
+  }
+
+  .ctl {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .cnt {
+    font-size: 17px;
+  }
+
+  .ths {
+    gap: 5px;
+  }
+
+  .th {
+    width: 35px;
+  }
+
+  .ar {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 360px) {
+  .hero {
+    min-height: 580px;
+  }
+
+  .hc {
+    bottom: 145px;
+  }
+
+  .st h1 {
+    font-size: 42px;
+  }
+
+  .st p {
+    font-size: 14px;
+  }
+
+  .th {
+    width: 27px;
+  }
+
+  .ar {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* =====================================
+   LANDSCAPE MOBILE
+===================================== */
+
+@media (max-width: 900px) and (orientation: landscape) {
+  .hero {
+    min-height: 480px;
+  }
+
+  .hc {
+    bottom: 115px;
+  }
+
+  .st h1 {
+    font-size: clamp(38px, 6vw, 65px);
+  }
+
+  .hb {
+    bottom: 12px;
+  }
+}
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .sl,
+  .bgi,
+  .st > * {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
