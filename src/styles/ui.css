@@ -1,4 +1,8 @@
-/* ui */
+
+/* =========================================
+   UI — PAGE TRANSITION
+========================================= */
+
 .pg {
   position: fixed;
   top: 0;
@@ -47,6 +51,10 @@
   transform: scaleX(0);
 }
 
+/* =========================================
+   BACK TO TOP
+========================================= */
+
 .top {
   position: fixed;
   right: 18px;
@@ -78,19 +86,35 @@
   color: #1a1409;
 }
 
+/* =========================================
+   LIGHTBOX — BASE
+========================================= */
+
 .lb {
   position: fixed;
   inset: 0;
   z-index: 100;
+
+  display: grid;
+  grid-template-columns: minmax(0, 15vw) minmax(0, 55vw);
+  grid-template-rows: minmax(0, 50vh);
+  grid-auto-flow: column;
+
+  place-content: center;
+  place-items: stretch;
+
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+
   background: rgba(5, 4, 2, 0.94);
   backdrop-filter: blur(12px);
-  display: grid;
-  place-items: center;
-  align-content: center;
+
+  color: #f6edd9;
   opacity: 0;
   pointer-events: none;
-  transition: 0.4s;
-  color: #f6edd9;
+
+  transition: opacity 0.4s ease;
 }
 
 .lb.on {
@@ -98,34 +122,103 @@
   pointer-events: auto;
 }
 
-.lbi {
-  width: min(88vw, 820px);
-  height: min(70vh, 640px);
-  border-radius: 24px;
-  border: 1px solid rgba(217, 180, 95, 0.3);
-  background-size: cover;
+/* LEFT — Project information */
+
+.lb-details {
+  grid-column: 1;
+  grid-row: 1;
+
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+
+  padding: clamp(18px, 3vw, 50px);
+
+  background: #151515;
+  border: 1px solid rgba(217, 180, 95, 0.25);
+  border-right: 0;
+
+  text-align: left;
+  overflow: hidden;
+}
+
+/* RIGHT — Project image */
+
+.lb-image-panel {
+  grid-column: 2;
+  grid-row: 1;
+
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: clamp(12px, 2vw, 30px);
+
+  background: #0c0c0c;
+  border: 1px solid rgba(217, 180, 95, 0.25);
+}
+
+/* Image */
+
+.lb .lbi {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  flex: 1;
+  margin: 0;
+
+  border: 0;
+  border-radius: 8px;
+
+  background-size: contain;
   background-position: center;
-  transform: scale(0.94);
-  transition: transform 0.5s;
+  background-repeat: no-repeat;
+
+  transform: scale(0.96);
+  transition: transform 0.5s ease;
 }
 
 .lb.on .lbi {
-  transform: none;
+  transform: scale(1);
 }
 
-.lbt {
+/* Project title */
+
+.lb .lbt {
   margin-top: 16px;
-  font: 500 28px var(--serif);
+  color: #f6edd9;
+  font: 500 clamp(20px, 2vw, 28px) var(--serif);
 }
+
+/* Lightbox buttons */
 
 .lb button {
   position: absolute;
+  z-index: 5;
+
   width: 52px;
   height: 52px;
+
   border-radius: 50%;
   border: 1px solid rgba(217, 180, 95, 0.4);
+
   background: rgba(255, 255, 255, 0.06);
   color: #f6edd9;
+
   font-size: 20px;
   cursor: pointer;
   transition: 0.3s;
@@ -136,25 +229,37 @@
   color: #1a1409;
 }
 
-.lbx {
+.lb .lbx {
   top: 20px;
   right: 20px;
 }
 
-.lbp {
-  left: 18px;
+.lb .lbp,
+.lb .lbn {
   top: 50%;
+  transform: translateY(-50%);
 }
 
-.lbn {
-  right: 18px;
-  top: 50%;
+.lb .lbp {
+  left: 20px;
 }
+
+.lb .lbn {
+  right: 20px;
+}
+
+/* =========================================
+   FOCUS ACCESSIBILITY
+========================================= */
 
 :focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
+
+/* =========================================
+   IMAGE BACKGROUNDS
+========================================= */
 
 .I1 {
   background-image: url("/assets/embedded-00.jpg");
@@ -205,7 +310,12 @@
   background-position: center;
 }
 
+/* =========================================
+   TABLET — 900px
+========================================= */
+
 @media (max-width: 900px) {
+
   .nv,
   .ac .btn {
     display: none;
@@ -314,18 +424,17 @@
     align-items: flex-start;
   }
 
-  .lbp,
-  .lbn {
-    top: auto;
-    bottom: 20px;
-  }
-
   .cta .o {
     margin: 12px 0 0;
   }
 }
 
+/* =========================================
+   MOBILE — 520px
+========================================= */
+
 @media (max-width: 520px) {
+
   .ths .th {
     width: 34px;
   }
@@ -335,7 +444,8 @@
     justify-content: space-between;
   }
 
-  /* Work section responsive layout */
+  /* Work section */
+
   .work-gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-auto-rows: 65px;
@@ -355,199 +465,23 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition-duration: 0.01s !important;
-  }
-
-  .rv,
-  .st > * {
-    opacity: 1;
-    transform: none;
-  }
-
-  .words span {
-    opacity: 1;
-  }
-
-  html {
-    scroll-behavior: auto;
-  }
-}
-
-
-/* =========================================================
-   LIGHTBOX — CENTERED PREMIUM SPLIT LAYOUT
-   Desktop: 70vw width × 50vh height
-   Left/right spacing: 15vw
-========================================================= */
-
-.lb {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: grid !important;
-
-  /* Keep overlay full screen */
-  grid-template-columns: minmax(0, 15vw) minmax(0, 55vw) !important;
-  grid-template-rows: minmax(0, 50vh) !important;
-
-  grid-auto-flow: column;
-  place-content: center !important;
-  place-items: stretch !important;
-
-  padding: 0 !important;
-  gap: 0 !important;
-
-  overflow: hidden;
-  background: rgba(5, 4, 2, 0.94);
-  backdrop-filter: blur(12px);
-
-  color: #f6edd9;
-  opacity: 0;
-  pointer-events: none;
-
-  transition: opacity 0.4s ease;
-}
-
-.lb.on {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-/* LEFT — Project information */
-
-.lb-details {
-  grid-column: 1;
-  grid-row: 1;
-
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-
-  padding: clamp(18px, 3vw, 50px);
-
-  background: #151515;
-  border: 1px solid rgba(217, 180, 95, 0.25);
-  border-right: 0;
-
-  text-align: left;
-  overflow: hidden;
-}
-
-/* RIGHT — Project image */
-
-.lb-image-panel {
-  grid-column: 2;
-  grid-row: 1;
-
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
-  box-sizing: border-box;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: clamp(12px, 2vw, 30px);
-
-  background: #0c0c0c;
-  border: 1px solid rgba(217, 180, 95, 0.25);
-}
-
-/* Image */
-
-.lb .lbi {
-  width: 100%;
-  height: 100%;
-
-  min-width: 0;
-  min-height: 0;
-
-  flex: 1;
-
-  margin: 0;
-  border: 0;
-  border-radius: 8px;
-
-  background-size: contain !important;
-  background-position: center !important;
-  background-repeat: no-repeat !important;
-
-  transform: scale(0.96);
-  transition: transform 0.5s ease;
-}
-
-.lb.on .lbi {
-  transform: scale(1);
-}
-
-/* Project title */
-
-.lb .lbt {
-  margin-top: 16px;
-  color: #f6edd9;
-  font: 500 clamp(20px, 2vw, 28px) var(--serif);
-}
-
-/* Close button */
-
-.lb .lbx {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  z-index: 5;
-}
-
-/* Previous / Next buttons */
-
-.lb .lbp,
-.lb .lbn {
-  position: absolute;
-  top: 50%;
-  z-index: 5;
-  transform: translateY(-50%);
-}
-
-.lb .lbp {
-  left: 20px;
-}
-
-.lb .lbn {
-  right: 20px;
-}
-
-/* Button hover */
-
-.lb button:hover {
-  background: #d9b45f;
-  color: #1a1409;
-}
-
-/* MOBILE — Vertical layout */
+/* =========================================
+   LIGHTBOX — MOBILE VERTICAL LAYOUT
+========================================= */
 
 @media (max-width: 600px) {
+
   .lb {
-    grid-template-columns: minmax(0, 1fr) !important;
-    grid-template-rows: auto minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
 
     grid-auto-flow: row;
-    place-content: stretch !important;
+    place-content: stretch;
 
     width: 100%;
     height: 100%;
-    padding: 0 !important;
+
+    padding: 0;
   }
 
   .lb-details {
@@ -599,5 +533,33 @@
 
   .lb .lbn {
     right: 18px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01s !important;
+  }
+
+  .rv,
+  .st > * {
+    opacity: 1;
+    transform: none;
+  }
+
+  .words span {
+    opacity: 1;
+  }
+
+  html {
+    scroll-behavior: auto;
   }
 }
